@@ -1,0 +1,33 @@
+services:
+  gitlab-runner:
+    image: gitlab/gitlab-runner:latest
+    restart: always
+    environment:
+      CI_SERVER_URL: ${CI_SERVER_URL}
+      REGISTRATION_TOKEN: ${REGISTRATION_TOKEN}
+      RUNNER_NAME: ${RUNNER_NAME}
+      RUNNER_EXECUTOR: docker
+      DOCKER_IMAGE: ${DOCKER_IMAGE}
+      LISTEN_ADDRESS: 0.0.0.0:9252
+      REQUEST_CONCURRENCY: ${REQUEST_CONCURRENCY}
+    ports:
+      - "9252:9252"
+    volumes:
+      - gitlab-runner-config:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock
+    entrypoint: >
+      /bin/bash -c "
+      if [ ! -f /etc/gitlab-runner/registered ]; then
+        gitlab-runner register --non-interactive \
+          --url $CI_SERVER_URL \
+          --registration-token $REGISTRATION_TOKEN \
+          --executor $RUNNER_EXECUTOR \
+          --docker-image $DOCKER_IMAGE \
+          --name $RUNNER_NAME \
+          --concurrent ${REQUEST_CONCURRENCY} && touch /etc/gitlab-runner/registered;
+      fi;
+      gitlab-runner run --user=gitlab-runner \
+        --working-directory=/home/gitlab-runner \
+        --listen-address=$LISTEN_ADDRESS \
+        --concurrent ${REQUEST_CONCURRENCY}
+      "
