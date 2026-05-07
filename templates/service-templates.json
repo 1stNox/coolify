@@ -2249,6 +2249,23 @@
         "minversion": "0.0.0",
         "port": "8888"
     },
+    "kafka": {
+        "documentation": "https://docs.confluent.io/platform/current/installation/docker/installation.html?utm_source=coolify.io",
+        "slogan": "Apache Kafka is a distributed event streaming platform for high-performance data pipelines, streaming analytics, and event-driven applications.",
+        "compose": "c2VydmljZXM6CiAga2Fma2E6CiAgICBpbWFnZTogJ2NvbmZsdWVudGluYy9jcC1rYWZrYTo3LjcuOCcKICAgIGVudmlyb25tZW50OgogICAgICAtIFNFUlZJQ0VfRlFETl9LQUZLQV85MDkyCiAgICAgIC0gS0FGS0FfTk9ERV9JRD0xCiAgICAgIC0gJ0tBRktBX1BST0NFU1NfUk9MRVM9YnJva2VyLGNvbnRyb2xsZXInCiAgICAgIC0gJ0tBRktBX0xJU1RFTkVSX1NFQ1VSSVRZX1BST1RPQ09MX01BUD1DT05UUk9MTEVSOlBMQUlOVEVYVCxQTEFJTlRFWFQ6UExBSU5URVhUJwogICAgICAtICdLQUZLQV9MSVNURU5FUlM9UExBSU5URVhUOi8vMC4wLjAuMDo5MDkyLENPTlRST0xMRVI6Ly8wLjAuMC4wOjkwOTMnCiAgICAgIC0gJ0tBRktBX0FEVkVSVElTRURfTElTVEVORVJTPVBMQUlOVEVYVDovLyR7S0FGS0FfQURWRVJUSVNFRF9IT1NUOi1sb2NhbGhvc3R9OjkwOTInCiAgICAgIC0gS0FGS0FfQ09OVFJPTExFUl9MSVNURU5FUl9OQU1FUz1DT05UUk9MTEVSCiAgICAgIC0gS0FGS0FfSU5URVJfQlJPS0VSX0xJU1RFTkVSX05BTUU9UExBSU5URVhUCiAgICAgIC0gJ0tBRktBX0NPTlRST0xMRVJfUVVPUlVNX1ZPVEVSUz0xQGthZmthOjkwOTMnCiAgICAgIC0gS0FGS0FfT0ZGU0VUU19UT1BJQ19SRVBMSUNBVElPTl9GQUNUT1I9MQogICAgICAtIEtBRktBX1RSQU5TQUNUSU9OX1NUQVRFX0xPR19SRVBMSUNBVElPTl9GQUNUT1I9MQogICAgICAtIEtBRktBX1RSQU5TQUNUSU9OX1NUQVRFX0xPR19NSU5fSVNSPTEKICAgICAgLSBLQUZLQV9HUk9VUF9JTklUSUFMX1JFQkFMQU5DRV9ERUxBWV9NUz0wCiAgICAgIC0gJ0NMVVNURVJfSUQ9JHtLQUZLQV9DTFVTVEVSX0lEOi1Na1UzT0VWQk5UY3dOVEpFTkRNMlFrfScKICAgICAgLSBLQUZLQV9MT0dfRElSUz0vdmFyL2xpYi9rYWZrYS9kYXRhCiAgICB2b2x1bWVzOgogICAgICAtICdrYWZrYS1kYXRhOi92YXIvbGliL2thZmthL2RhdGEnCiAgICBoZWFsdGhjaGVjazoKICAgICAgdGVzdDoKICAgICAgICAtIENNRC1TSEVMTAogICAgICAgIC0gJ2thZmthLXRvcGljcyAtLWJvb3RzdHJhcC1zZXJ2ZXIgbG9jYWxob3N0OjkwOTIgLS1saXN0JwogICAgICBpbnRlcnZhbDogMTBzCiAgICAgIHRpbWVvdXQ6IDVzCiAgICAgIHJldHJpZXM6IDUKICAgICAgc3RhcnRfcGVyaW9kOiAzMHMK",
+        "tags": [
+            "kafka",
+            "messaging",
+            "event streaming",
+            "message broker",
+            "pub-sub",
+            "stream processing"
+        ],
+        "category": "messaging",
+        "logo": "svgs/kafka.svg",
+        "minversion": "0.0.0",
+        "port": "9092"
+    },
     "karakeep": {
         "documentation": "https://docs.karakeep.app/?utm_source=coolify.io",
         "slogan": "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search",
