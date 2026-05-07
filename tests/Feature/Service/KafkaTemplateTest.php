@@ -28,7 +28,9 @@ it('kafka template declares port 9092', function () {
 
 it('kafka compose decodes to valid yaml with a kafka service', function () {
     $kafka = get_service_templates()->get('kafka');
-    $compose = Yaml::parse(base64_decode($kafka->compose));
+    $raw = base64_decode($kafka->compose, true);
+    expect($raw)->not->toBeFalse('compose field contains invalid base64');
+    $compose = Yaml::parse($raw);
 
     expect($compose)->toHaveKey('services')
         ->and($compose['services'])->toHaveKey('kafka');
@@ -36,15 +38,25 @@ it('kafka compose decodes to valid yaml with a kafka service', function () {
 
 it('kafka compose uses the confluentinc cp-kafka image', function () {
     $kafka = get_service_templates()->get('kafka');
-    $compose = Yaml::parse(base64_decode($kafka->compose));
+    $raw = base64_decode($kafka->compose, true);
+    expect($raw)->not->toBeFalse('compose field contains invalid base64');
+    $compose = Yaml::parse($raw);
 
-    expect($compose['services']['kafka']['image'])->toStartWith('confluentinc/cp-kafka:');
+    expect($compose['services']['kafka']['image'])->toBe('confluentinc/cp-kafka:8.1.2');
 });
 
 it('kafka compose is configured for single-node operation', function () {
     $kafka = get_service_templates()->get('kafka');
-    $compose = Yaml::parse(base64_decode($kafka->compose));
-    $env = implode("\n", $compose['services']['kafka']['environment']);
+    $raw = base64_decode($kafka->compose, true);
+    expect($raw)->not->toBeFalse('compose field contains invalid base64');
+    $compose = Yaml::parse($raw);
+
+    $envItems = $compose['services']['kafka']['environment'];
+    $env = implode("\n", array_map(
+        fn ($k, $v) => is_int($k) ? $v : "{$k}={$v}",
+        array_keys($envItems),
+        $envItems
+    ));
 
     expect($env)->toContain('KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1')
         ->and($env)->toContain('KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1')
