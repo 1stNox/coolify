@@ -6305,6 +6305,7 @@ All notable changes to this project will be documented in this file.
 - *(sponsors)* Add MindedTech to Small sponsors
 - *(sponsors)* Add NetRouting to Small sponsors
 - *(sponsors)* Add ParsecPH to Small sponsors
+- Update changelog
 
 ### ⚡ Performance
 
